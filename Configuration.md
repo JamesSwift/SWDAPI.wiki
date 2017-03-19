@@ -11,7 +11,7 @@ Defines an optional prefix applied to any method [src](#src---required) definiti
 
 ***
 
-## Defining methods
+## Defining Methods/Views
 
 An example method definition:
 
