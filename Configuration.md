@@ -1,5 +1,3 @@
-# Configuring SWDAPI
-
 ## Global Settings
 
 ### methodSrcRoot - _Optional_
@@ -10,6 +8,8 @@ Defines an optional prefix applied to any method [src](#src---required) definiti
     }
 
 
+
+***
 
 ## Defining methods
 
