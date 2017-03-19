@@ -36,7 +36,7 @@ A `string` defining the function to be executed when this api method is called. 
 You would set `"call": "api__getPrivateAlbums"` to reference it.
 
 
-### requireAuthorizedUser- _Optional_
+### requireAuthorizedUser - _Optional_
 Type `boolean`. When set to true, SWDAPI checks `$authInfo['authorizedUser']` is set and isn't null before allowing execution of [call](#call---required). This allows you to filter out requests that should require authorisation without the overhead of invoking the [call](#call---required) function. It is not intended to do any advanced user filtering. That is left up to your implementation. It simply acts as a filter.
 
 `$authInfo['authorizedUser']` is set at the time of request. For example:
