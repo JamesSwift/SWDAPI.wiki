@@ -3,7 +3,7 @@
 ## Global Settings
 
 ### methodSrcRoot - _Optional_
-Defines an optional prefix applied to any method "src" definitions. This allows you to place your application logic in a separate directory from SWDAPI.
+Defines an optional prefix applied to any method [src](#src---required) definitions. This allows you to place your application logic in a separate directory from SWDAPI.
 
     "settings": {
         "methodSrcRoot": "/var/www/api"
@@ -24,7 +24,7 @@ An example method definition:
     }
 
 ### src - _Required_
-Either a `string` or an `array of strings` defining php file(s) to be included when handling the api method call. You can use either relative or absolute paths. Use the [methodSrcRoot](#methodSrcRoot) global setting to define the starting directory.
+Either a `string` or an `array of strings` defining php file(s) to be included when handling the api method call. You can use either relative or absolute paths. Use the [methodSrcRoot](#methodsrcroot---optional) global setting to define the starting directory.
 
 
 
