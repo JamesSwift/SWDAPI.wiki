@@ -26,5 +26,25 @@ An example method definition:
 ### src - _Required_
 Either a `string` or an `array of strings` defining php file(s) to be included when handling the api method call. You can use either relative or absolute paths. Use the [methodSrcRoot](#methodsrcroot---optional) global setting to define the starting directory.
 
+### call - _Required_
+A `string` defining the function to be executed when this api method is called. For example, if you had a function like this:
 
+    function api__getPrivateAlbums($data, $authInfo){
+        return return new \JamesSwift\SWDAPI\Response(200, "Data goes here");
+    }
+
+You would set `"call": "api__getPrivateAlbums"` to reference it.
+
+
+### requireAuthorizedUser- _Optional_
+Type `boolean`. When set to true, SWDAPI checks `$authInfo['authorizedUser']` is set and isn't null before allowing execution of [call](#call---required). This allows you to filter out requests that should require authorisation without the overhead of invoking the [call](#call---required) function. It is not intended to do any advanced user filtering. That is left up to your implementation. It simply acts as a filter.
+
+`$authInfo['authorizedUser']` is set at the time of request. For example:
+
+    require "server/SWDAPI.php";
+    $API = new \JamesSwift\SWDAPI\SWDAPI("exampleConfig.json");
+    $API->request("api__getPrivateAlbums", 
+                  "request data goes here",
+                 ["authorizedUser"=>"fred"] //<-- It is left to your implementation to specify this variable if you wish
+    );
 
