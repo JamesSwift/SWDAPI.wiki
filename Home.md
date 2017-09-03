@@ -1,3 +1,3 @@
 Welcome to the SWDAPI wiki!
 
-[Configuring SWDAPI](https://github.com/JamesSwift/SWDAPI/wiki/Configuration)
+[Configuring the SWDAPI server](https://github.com/JamesSwift/SWDAPI/wiki/Configuration)
