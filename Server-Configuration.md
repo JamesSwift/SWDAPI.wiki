@@ -29,6 +29,31 @@ Defines an optional prefix applied to any method [src](#src---required) definiti
         }
     }
 An array/object defining the settings to connect to the MySQL database where nonces, tokens and other data is stored. The settings are essentially the connection information for php's `PDO` class. [You can read more specific details here.](http://php.net/manual/en/pdo.construct.php) 
+
+### tokens - _Optional_
+    "settings": {
+        "tokens": {
+            "maxExpiry": 2419200,
+            "defaultExpiry": 172800,
+            "maxTimeout": 86400,
+            "defaultTimeout": 600
+        }
+    }
+An array/object controlling the creation of tokens. Tokens are used by SWDAPI instead of transferring usernames and password with every request. They are issued when a user "logs in" to a session, or can be issued to an application. They contain a secret used in HMAC and are bound to a particular client. The following settings control their issuance:
+
+`settings.tokens.maxExpiry` - _integar_ 
+The maximum time **in seconds** from creation until the token expires. The client can request any expiry when creating a token, but it will not be allowed to exceed this value. 
+
+`settings.tokens.defaultExpiry` - _integar_ 
+The default time **in seconds** from creation until the token expires. If the client does not specify an expiry for their token, it will be given this value.
+
+`settings.tokens.maxTimeout` - _integar_ 
+The maximum time **in seconds** a token will remain valid after it was last used in a request. The client can request any timeout when creating a token, but it will not be allowed to exceed this value.
+
+`settings.tokens.defaultTimeout` - _integar_ 
+The default time **in seconds** for a token to remain valid after it was last used in a request. If the client does not specify an timeout for their token, it will be given this value.
+
+
 ***
 
 ## Defining Methods/Views
