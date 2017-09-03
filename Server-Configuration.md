@@ -1,3 +1,14 @@
+General server configuration is usually done through a json file which is referenced when instantiating the `SWDAPI()` class. For example:
+
+    $API = new \JamesSwift\SWDAPI\SWDAPI("exampleConfig.json");
+
+Configuration can also happen at run-time via one of the following commands:
+
+    $API->loadConfig();
+    $API->registerCredentialVerifier();
+    $API->registerSecurityFallback();
+    $API->registerMethod();
+
 ## General Settings
 
 ### methodSrcRoot - _Optional_
@@ -33,7 +44,7 @@ A `string` defining the function to be executed when this api method is called. 
     use \JamesSwift\SWDAPI\Response;
     
     function api__getPrivateAlbums($data, $authInfo){
-        return new Response(200, "Data goes here");
+        return new Response(200, "Hello ".$data['name']);
     }
 
 You would set `"call": "api__getPrivateAlbums"` to reference it.
