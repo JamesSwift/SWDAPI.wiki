@@ -20,8 +20,15 @@ Defines an optional prefix applied to any method [src](#src---required) definiti
         "methodSrcRoot": "/var/www/api"
     }
 
-
-
+### db - _Optional_
+    "settings": {
+        "db": {
+            "dsn": "mysql:host=localhost;dbname=swdapi",
+            "user": "root",
+            "pass": ""
+        }
+    }
+An array/object defining the settings to connect to the MySQL database where nonces, tokens and other data is stored. The settings are essentially the connection information for php's `PDO` class. [You can read more specific details here.](http://php.net/manual/en/pdo.construct.php) 
 ***
 
 ## Defining Methods/Views
