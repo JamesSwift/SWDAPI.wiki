@@ -3,7 +3,7 @@ General server configuration is usually done through a json file which is refere
     $API = new \JamesSwift\SWDAPI\SWDAPI("exampleConfig.json");
     $API->loadConfig("anotherFile.json");
 
-If you prefer, instead of passing the path to a file, you can pass a `multi-dimensional array` containing the configuration. However, using a json file is preferred as it allows SWDAPI to optimise loading times significantly and touch the disk less often. This is achieved by validating and sanitising the configuration the first time it is loaded, hashing it, then writing it back to disk with an extra property `signedHash`. This allows SWDAPI to automatically detect if any changes have been made to the configuration, and if not it can skip the validation step entirely (which could otherwise be the most disk-intensive part of an api request).
+If you prefer, instead of passing a file-path, you can pass a `multi-dimensional array` containing the configuration. However, using a json file is preferred as it allows SWDAPI to optimise loading times significantly and touch the disk less often. This is achieved by validating and sanitising the configuration the first time it is loaded, hashing it, then writing it back to disk with an extra property `signedHash`. This allows SWDAPI to automatically detect if any changes have been made to the configuration, and if not it can skip the validation step entirely (which could otherwise be the most disk-intensive part of an api request).
 
 Some additional configuration can also happen at run-time via one of the following commands:
 
